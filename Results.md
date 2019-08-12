@@ -1,4 +1,4 @@
-*Date*: 11.08, *Commit*: 5fcdbfe, *Accuracy*: 3.46830e-01, *Comment*: Source model, EfficientNetB5
+*Date*: 11.08, *Commit*: 5fcdbfe, *Accuracy*: 4.30427e-01, *Comment*: Source model, EfficientNetB5
 <details><summary>code</summary>
 
 ```python
@@ -85,9 +85,27 @@ train_step = SourceTrainStep(
 )
 trainer = Trainer(
     train_step=train_step,
-    n_iterations=4000,
+    n_iterations=10000,
     n_log_iterations=100,
-    n_save_iterations=4000,
+    n_save_iterations=10000,
+    n_validate_iterations=0,
+    log_path=LOG_PATH,
+    restore_model_flag=True,
+    restore_optimizer_flag=False
+)
+trainer(train_dataset, validate_dataset)
+
+train_step = SourceTrainStep(
+    build_model_lambda=build_model_lambda,
+    domains=DOMAINS,
+    n_frozen_layers=0,
+    learning_rate=0.00001
+)
+trainer = Trainer(
+    train_step=train_step,
+    n_iterations=5000,
+    n_log_iterations=100,
+    n_save_iterations=5000,
     n_validate_iterations=0,
     log_path=LOG_PATH,
     restore_model_flag=True,
@@ -104,6 +122,7 @@ test_dataset = iter(make_domain_dataset(
 test_step = SourceTestStep(build_model_lambda, domains=DOMAINS)
 tester = Tester(test_step=test_step, log_path=LOG_PATH)
 tester(test_dataset)
+
 
 ```
 </details>
