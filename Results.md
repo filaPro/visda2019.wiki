@@ -1,4 +1,4 @@
-*Date*: 11.08, *Commit*: 78e60a8, *Accuracy*: 3.33916e-01, *Comment*: Source model, EfficientNetB5
+*Date*: 11.08, *Commit*: 5fcdbfe, *Accuracy*: 3.46830e-01, *Comment*: Source model, EfficientNetB5
 <details><summary>code</summary>
 
 ```python
@@ -85,13 +85,13 @@ train_step = SourceTrainStep(
 )
 trainer = Trainer(
     train_step=train_step,
-    n_iterations=2000,
+    n_iterations=4000,
     n_log_iterations=100,
-    n_save_iterations=2000,
+    n_save_iterations=4000,
     n_validate_iterations=0,
     log_path=LOG_PATH,
     restore_model_flag=True,
-    restore_optimizer_flag=False
+    restore_optimizer_flag=True
 )
 trainer(train_dataset, validate_dataset)
 
