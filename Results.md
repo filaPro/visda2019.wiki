@@ -91,7 +91,7 @@ trainer = Trainer(
     n_validate_iterations=0,
     log_path=LOG_PATH,
     restore_model_flag=True,
-    restore_optimizer_flag=True
+    restore_optimizer_flag=False
 )
 trainer(train_dataset, validate_dataset)
 
