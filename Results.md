@@ -1,5 +1,6 @@
 *Date*: 22.08, *Commit*: 0c1b38e, *Accuracy*: 4.61114e-01, *Comment*: Source model, EfficientNetB5, Dropout: .2, 2 x Dense
 <details><summary>code</summary>
+
 ```python
 import os
 import tensorflow as tf
@@ -110,7 +111,6 @@ Trainer(
     restore_optimizer_flag=False,
     single_gpu_flag=False
 )(train_dataset)
-
 
 test_dataset = make_domain_dataset(
     path=os.path.join(DATA_PATH, 'target', 'all'),
